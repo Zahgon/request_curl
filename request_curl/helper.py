@@ -66,7 +66,4 @@ def get_cookie_value(cookie: str) -> str:
 
 
 def get_cookie_domain(cookie: str) -> str:
-    try:
-        return cookie.split("\t")[0]
-    except IndexError:
-        return ""
+    pass

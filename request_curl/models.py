@@ -74,120 +74,52 @@ class Response:
 
     @property
     def url(self):
-        return self._url
+        pass
 
     @property
     def status_code(self):
-        return self._status_code
+        pass
 
     @property
     def headers(self):
-        return self._headers
+        pass
 
     @property
     def json(self) -> Optional[dict]:
-        try:
-            return json.loads(self._text)
-        except ValueError:
-            return None
+        pass
 
     @property
     def content(self) -> Optional[bytes]:
-        try:
-            return self._body_output.getvalue()
-        except ValueError:
-            return None
+        pass
 
     @property
     def text(self) -> str:
-        return self._text
+        pass
 
     def __set_text(self):
-        try:
-            if not self._text:
-                if "gzip" in self.__get_header_value("Content-Encoding"):
-                    try:
-                        if "ISO-8859-1" in self.__get_header_value("Content-Type"):
-                            self._text = self.__decode_gzip(self._body_output).decode(
-                                "ISO-8859-1", errors="ignore"
-                            )
-                        else:
-                            self._text = self.__decode_gzip(self._body_output).decode(
-                                "UTF-8", errors="ignore"
-                            )
-
-                    except zlib.error:
-                        pass
-                elif "br" in self.__get_header_value("Content-Encoding"):
-                    try:
-                        self._text = self.__decode_br(self._body_output).decode(
-                            "UTF-8", errors="ignore"
-                        )
-                    except Exception as e:
-                        pass
-                else:
-                    self._text = self._body_output.getvalue().decode(
-                        "UTF-8", errors="ignore"
-                    )
-        except Exception:
-            self._text = None
+        pass
 
     @property
     def cookies(self) -> CookieJar:
-        if not self._cookie_jar:
-            self._cookie_jar = to_cookiejar(self._curl.getinfo(4194332), self.headers)
-        return self._cookie_jar
+        pass
 
     def __parse_headers_raw(self):
-        def parse_header_block(header_raw_block: List[str]):
-            block_headers = []
-            for header in header_raw_block:
-                if not header.startswith("HTTP"):
-                    key, value = map(lambda u: u.strip(), header.split(":", 1))
-                    block_headers.append((key, value))
-
-            return block_headers
-
-        raw_headers = self._headers_output.getvalue().decode("UTF-8")
-
-        self._headers = CaseInsensitiveDict(
-            parse_header_block(self.__split_headers_blocks(raw_headers)[-1])
-        )
+        pass
 
     @staticmethod
     def __split_headers_blocks(raw_headers):
-        i = 0
-        blocks = []
-        for item in raw_headers.strip().split("\r\n"):
-            if item.startswith("HTTP"):
-                blocks.append([item])
-                i = len(blocks) - 1
-            elif item:
-                blocks[i].append(item)
-        return blocks
+        pass
 
     @staticmethod
     def __decode_gzip(content):
-        return zlib.decompress(content.getvalue(), zlib.MAX_WBITS | 16)
+        pass
 
     @staticmethod
     def __decode_br(content):
-        return brotli.decompress(content.getvalue())
+        pass
 
     def __get_curl_info(self) -> dict:
-        for key, value in CURL_INFO_MAPPING.items():
-            try:
-                key_data = self._curl.getinfo(value)
-            except Exception as e:
-                continue
-            else:
-                self._response_info[key] = key_data
-        self._url = self._response_info.get("EFFECTIVE_URL")
-        return self._response_info
+        pass
 
     def __get_header_value(self, key: str) -> str:
-        for k, value in self.headers.items():
-            if k.lower() == key.lower():
-                return value
-
-        return ""
+        pass

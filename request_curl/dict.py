@@ -25,7 +25,7 @@ class CaseInsensitiveDict(MutableMapping):
         return len(self._store)
 
     def lower_items(self):
-        return ((lowerkey, keyval[1]) for (lowerkey, keyval) in self._store.items())
+        pass
 
     def __eq__(self, other):
         if isinstance(other, Mapping):
@@ -35,7 +35,7 @@ class CaseInsensitiveDict(MutableMapping):
         return dict(self.lower_items()) == dict(other.lower_items())
 
     def copy(self):
-        return CaseInsensitiveDict(self._store.values())
+        pass
 
     def __repr__(self):
         return str(dict(self.items()))

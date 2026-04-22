@@ -54,41 +54,19 @@ class Session:
         self.curl.close()
 
     def __set_settings(self):
-        if self.headers:
-            self.curl.setopt(
-                pycurl.HTTPHEADER, [f"{k}: {v}" for k, v in self.headers.items()]
-            )
-
-        if self.http2:
-            self.curl.setopt(pycurl.HTTP_VERSION, pycurl.CURL_HTTP_VERSION_2_0)
-        else:
-            self.curl.setopt(pycurl.HTTP_VERSION, pycurl.CURL_HTTP_VERSION_1_1)
-
-        if not self.verify:
-            self.curl.setopt(pycurl.SSL_VERIFYPEER, 0)
-            self.curl.setopt(pycurl.SSL_VERIFYHOST, 0)
-
-        if len(self.proxies) > 0:
-            self.__set_proxies()
-
-        if len(self.cipher_suite) > 0:
-            self.curl.setopt(pycurl.SSL_CIPHER_LIST, ":".join(self.cipher_suite))
+        pass
 
     def __set_proxies(self) -> None:
-        proxy_split: List[str] = self.proxies.split(":")
-        self.curl.setopt(pycurl.PROXYTYPE, pycurl.PROXYTYPE_HTTP)
-        self.curl.setopt(pycurl.PROXY, f"{proxy_split[0]}:{proxy_split[1]}")
-        if len(proxy_split) > 3:
-            self.curl.setopt(pycurl.PROXYUSERPWD, f"{proxy_split[2]}:{proxy_split[3]}")
+        pass
 
     def __add_cookies_to_session(self, cookies: CookieJar) -> None:
-        self.cookies = merge_cookies(self.cookies, cookies)
+        pass
 
     def add_cookie(self, name: str, value: str, domain: str = "") -> None:
-        self.cookies.set_cookie(get_cookie(name, value, domain))
+        pass
 
     def remove_all_cookies(self) -> None:
-        self.cookies = cookiejar_from_dict({})
+        pass
 
     def request(
         self,
@@ -140,106 +118,27 @@ class Session:
         :type debug: bool
         :rtype: Response
         """
-        self.curl.reset()
-        self.__set_settings()
-
-        if method.upper() == "POST":
-            self.curl.setopt(pycurl.POST, 1)
-        elif method.upper() == "GET":
-            self.curl.setopt(pycurl.HTTPGET, 1)
-        elif method.upper() == "HEAD":
-            self.curl.setopt(pycurl.NOBODY, 1)
-        else:
-            self.curl.setopt(pycurl.CUSTOMREQUEST, method.upper())
-
-        if params:
-            url = url + "?" + "&".join([f"{k}={v};" for k, v in params.items()])
-
-        self.curl.setopt(pycurl.URL, url)
-        self.curl.setopt(pycurl.FOLLOWLOCATION, allow_redirects)
-        self.curl.setopt(pycurl.TIMEOUT, timeout)
-
-        if not verify:
-            self.curl.setopt(pycurl.SSL_VERIFYPEER, 0)
-            self.curl.setopt(pycurl.SSL_VERIFYHOST, 0)
-
-        if proxies:
-            self.proxies = proxies
-            self.__set_proxies()
-
-        if http2:
-            self.curl.setopt(pycurl.HTTP_VERSION, pycurl.CURL_HTTP_VERSION_2_0)
-
-        if headers:
-            self.curl.setopt(
-                pycurl.HTTPHEADER, [f"{k}: {v}" for k, v in headers.items()]
-            )
-
-        if data:
-            form: List[str] = [f"{k}={v}" for k, v in data.items()]
-            self.curl.setopt(pycurl.POSTFIELDS, "&".join(form).encode("utf-8"))
-
-        if json:
-            headers = headers.copy() if headers else self.headers.copy()
-            headers["Accept"] = "application/json"
-            headers["Content-Type"] = "application/json"
-            headers["charset"] = "utf-8"
-
-            self.curl.setopt(
-                pycurl.HTTPHEADER, [f"{k}: {v}" for k, v in headers.items()]
-            )
-
-            if isinstance(json, dict):
-                json_data = _json.dumps(json)
-                self.curl.setopt(pycurl.POSTFIELDS, json_data)
-
-        if self.cookies:
-            chunks = []
-            for cookie in self.cookies:
-                name, value = quote_plus(cookie.name), quote_plus(cookie.value)
-                chunks.append(f"{name}={value};")
-            if chunks:
-                self.curl.setopt(pycurl.COOKIE, "".join(chunks))
-
-        if debug:
-            self.__debug_entries = []
-            self.curl.setopt(pycurl.VERBOSE, 1)
-
-        body_output: BytesIO = BytesIO()
-        headers_output: BytesIO = BytesIO()
-        self.curl.setopt(pycurl.HEADERFUNCTION, headers_output.write)
-        self.curl.setopt(pycurl.WRITEFUNCTION, body_output.write)
-
-        self.curl.perform()
-
-        if debug:
-            print("\n".join(self.__debug_entries))
-
-        response = Response(self.curl, body_output, headers_output)
-        self.__add_cookies_to_session(response.cookies)
-
-        return response
+        pass
 
     def debug_function(self, t, b):
-        if t in [1, 2, 5, 6]:
-            self.__debug_entries.append(b.decode("utf-8"))
+        pass
 
     def get(self, url, **kwargs):
         r"""Sends a GET request. Returns :class:`Response` object."""
-        return self.request("GET", url, **kwargs)
+        pass
 
     def post(self, url, **kwargs):
         r"""Sends a POST request. Returns :class:`Response` object."""
-        return self.request("POST", url, **kwargs)
+        pass
 
     def options(self, url, **kwargs):
         r"""Sends a OPTIONS request. Returns :class:`Response` object."""
-        return self.request("OPTIONS", url, **kwargs)
+        pass
 
     def delete(self, url, **kwargs):
         r"""Sends a DELETE request. Returns :class:`Response` object."""
-        return self.request("DELETE", url, **kwargs)
+        pass
 
     def put(self, url, **kwargs):
         r"""Sends a PUT request. Returns :class:`Response` object."""
-        return self.request("PUT", url, **kwargs)
+        pass
